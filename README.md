@@ -2,7 +2,7 @@
 
 An interactive Python explainer built for the Python Concept-to-Experience Challenge.
 
-Live page: https://baburao47.github.io/python-lab/
+Live page: https://baburao47.github.io/pythonnew/
 
 ## Topics
 - **Variables and Constants:** names are tags that point to values in memory.
