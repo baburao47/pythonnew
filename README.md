@@ -27,4 +27,5 @@ Open `index.html` in any browser. No install, login, database or API needed.
 HTML, CSS and JavaScript only, hosted on GitHub Pages.
 
 ## Author
-Your name, your class or college
+Sudhanhu Kumar
+SCE Supaul, 26M&C40
