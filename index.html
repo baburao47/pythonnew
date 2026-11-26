@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PythonLab: Variables and Loops, made playable</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--p:#141b38;--p2:#1d2750;--ink:#eef2ff;--mut:#a5b0d6;--c1:#22d3ee;--c2:#f472b6;--c3:#fbbf24;--c4:#a3e635;--c5:#8b5cf6;--bad:#fb7185;--a:#fbbf24;--a2:#f472b6}
+#p-variables{--a:#f472b6;--a2:#8b5cf6}#p-loops{--a:#22d3ee;--a2:#a3e635}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 "Segoe UI",Trebuchet MS,system-ui,sans-serif;background:radial-gradient(900px 500px at 10% -10%,#3b1d6e55,transparent),radial-gradient(800px 500px at 95% 10%,#0e7490 55,transparent),var(--bg);background-attachment:fixed;min-height:100vh}
+code,pre,textarea,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#sy{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#sy span{position:absolute;bottom:-60px;font:700 1.6rem ui-monospace,Menlo,monospace;opacity:.0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.35}90%{opacity:.25}100%{transform:translateY(-115vh) rotate(200deg);opacity:0}}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 16px;background:#0b1020cc;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+.brand{font:800 1.25rem "Trebuchet MS",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}.brand b{color:var(--c3)}
+#nav{display:flex;gap:6px;overflow-x:auto;flex:1}
+#nav a{color:var(--mut);text-decoration:none;padding:6px 14px;border-radius:99px;white-space:nowrap;transition:.25s}
+#nav a:hover{color:#fff;background:#ffffff14}#nav a.on{color:#0b1020;font-weight:700;background:linear-gradient(90deg,var(--c3),var(--c2))}
+.xp{display:flex;flex-direction:column;align-items:flex-end;font-size:.78rem;color:var(--c3);min-width:70px;font-weight:700}
+.xp i{display:block;width:70px;height:6px;border-radius:9px;background:#ffffff1f;overflow:hidden}.xp u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c4),var(--c3));transition:width .6s}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:18px 16px 70px}
+.page{display:none}.page.on{display:block;animation:enter .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:"Trebuchet MS","Segoe UI",sans-serif;line-height:1.15;margin:.2em 0}
+.glow{font-size:clamp(2.2rem,7vw,4rem);background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s linear infinite}
+@keyframes shift{to{background-position:300% 0}}
+.lead{font-size:1.2rem;color:var(--mut);max-width:60ch}.lead b{color:var(--c3)}
+.caret{display:inline-block;width:3px;height:1.1em;background:var(--c3);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.hero{padding:34px 0 10px}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+@media(max-width:720px){.cards2,.g2,.g3{grid-template-columns:1fr!important}}
+.tcard{position:relative;display:block;padding:22px;border-radius:22px;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,var(--p2),var(--p));border:2px solid transparent;background-clip:padding-box;transition:transform .3s,box-shadow .3s;overflow:hidden}
+.tcard::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:24px;background:linear-gradient(135deg,var(--a),var(--a2))}
+.tcard:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 40px -12px var(--a)}
+.tcard h3{font-size:1.5rem}.tcard p{color:var(--mut);margin:.3em 0 .8em}
+.pill{display:inline-block;padding:2px 12px;border-radius:99px;background:#ffffff14;margin:0 6px 6px 0;font-size:.85rem}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.flow span{padding:8px 16px;border-radius:14px;background:var(--p);border:1px solid #ffffff18;animation:pulse 4s ease-in-out infinite}
+.flow span:nth-child(2){animation-delay:1s}.flow span:nth-child(3){animation-delay:2s}.flow span:nth-child(4){animation-delay:3s}
+@keyframes pulse{50%{background:var(--p2);transform:translateY(-3px);border-color:var(--c3)}}
+.ptitle{font-size:clamp(1.8rem,5vw,2.6rem);background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:.2em 0 .8em;max-width:62ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.tab{font:inherit;font-weight:700;padding:9px 20px;border-radius:99px;border:2px solid #ffffff22;background:transparent;color:var(--mut);cursor:pointer;transition:.25s}
+.tab:hover{color:#fff;border-color:var(--a)}.tab.on{color:#0b1020;border-color:transparent;background:linear-gradient(90deg,var(--a),var(--a2));box-shadow:0 6px 20px -6px var(--a)}
+.tp{display:none}.tp.on{display:block;animation:enter .45s ease}
+.card{background:linear-gradient(160deg,var(--p2),var(--p));border:1px solid #ffffff14;border-radius:18px;padding:18px;margin:14px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.btn,button,select{font:inherit;cursor:pointer;color:var(--ink)}
+.btn{font-weight:700;color:#0b1020;border:0;padding:10px 20px;border-radius:12px;background:linear-gradient(90deg,var(--a),var(--a2));transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 22px -6px var(--a)}.btn:active{transform:scale(.96)}
+button.sm,select{padding:7px 14px;border-radius:10px;border:1px solid #ffffff30;background:var(--p2)}button.sm:hover{border-color:var(--a)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+input[type=number]{width:66px;font:inherit;padding:6px;border-radius:8px;border:1px solid #ffffff30;background:var(--p2);color:var(--ink)}
+textarea{width:100%;font-size:15px;padding:10px;border-radius:12px;border:1px solid #ffffff30;background:#0a0f22;color:#e6edf3}
+label{font-size:.9rem;color:var(--mut)}.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}
+pre{margin:0;background:#0a0f22;border-radius:12px;padding:8px 0;font-size:15px;overflow-x:auto;min-height:60px;color:#e6edf3}
+.ln{display:block;padding:2px 12px;border-left:4px solid transparent;white-space:pre;transition:background .3s}
+.ln.on{background:#fbbf2426;border-left-color:var(--c3)}.ln.bad{background:#fb718540;border-left-color:var(--bad)}.ln i{color:#7d8b97;font-style:normal;margin-right:12px}
+.say{border-left:4px solid var(--a);background:#ffffff0d;padding:10px 14px;border-radius:0 12px 12px 0;min-height:4.4em;margin:10px 0}
+.con{background:#06130e;color:#86efac;border-radius:12px;padding:10px 14px;min-height:56px;font-size:15px;white-space:pre-wrap}.er{color:#ff8a80}
+.mini{height:96px;position:relative;border-radius:14px;background:#0a0f22;overflow:hidden;margin-bottom:10px}
+.mb{position:absolute;bottom:12px;width:62px;height:48px;border-radius:10px;display:grid;place-items:center;font:800 1.2rem ui-monospace,monospace;color:#0b1020;background:linear-gradient(135deg,var(--c1),var(--c5))}
+.mt{position:absolute;padding:1px 10px;border-radius:12px;font:700 .95rem ui-monospace,monospace;color:#0b1020;background:var(--c2)}
+.m1 .mb{left:calc(50% - 31px);animation:popin 2.6s ease-in-out infinite}
+@keyframes popin{0%{transform:scale(.3);opacity:0}25%,85%{transform:scale(1);opacity:1}100%{transform:scale(.3);opacity:0}}
+.m2 .mb{left:calc(50% - 31px)}.m2 .mt{left:calc(50% - 14px);top:12px;animation:fly 2.6s ease-out infinite}
+@keyframes fly{0%{transform:translate(-90px,-20px);opacity:0}35%,90%{transform:none;opacity:1}100%{opacity:0}}
+.m3 .mb:nth-child(1){left:18%}.m3 .mb:nth-child(2){left:calc(82% - 62px);background:linear-gradient(135deg,var(--c4),var(--c3))}
+.m3 .mt{left:calc(18% + 18px);top:14px;animation:hop 2.4s ease-in-out infinite alternate}
+@keyframes hop{0%,30%{left:calc(18% + 18px)}70%,100%{left:calc(82% - 44px)}}
+.walk{position:relative;display:flex;gap:8px;padding-top:26px}.walk b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#0b1020;background:hsl(calc(var(--i)*55) 85% 62%)}
+.walk::before{content:"\25BC";position:absolute;top:2px;left:11px;color:var(--c3);animation:walk 3.2s steps(4,jump-none) infinite}
+@keyframes walk{to{transform:translateX(184px)}}
+.cal{border-left:4px solid var(--c3);background:#fbbf2414;padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+details{background:#ffffff0a;border-radius:12px;padding:10px 14px;margin:8px 0;transition:background .3s}details[open]{background:#ffffff14}summary{cursor:pointer;font-weight:700}
+.stage{position:relative;min-height:250px;border-radius:16px;background:linear-gradient(180deg,#0a0f22,#10183a);overflow:hidden;padding:10px}
+.cap{min-height:3.2em;margin:10px 0 4px;font-size:1.1rem;color:#fff}.cap.in{animation:enter .5s}
+.pc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pc .btn{padding:6px 16px}.seek{flex:1;min-width:120px;accent-color:var(--a)}.tm{font:.85rem ui-monospace,monospace;color:var(--mut)}
+.vs .bx{position:absolute;top:120px;width:120px;height:84px;border-radius:16px;display:grid;place-items:center;font:800 2.2rem ui-monospace,monospace;color:#0b1020;opacity:0;transform:translateY(-50px) scale(.5);transition:all .7s cubic-bezier(.3,1.5,.5,1)}
+.vs .a{left:14%;background:linear-gradient(135deg,var(--c1),var(--c5))}.vs .b{left:62%;background:linear-gradient(135deg,var(--c4),var(--c3))}
+.vs .s1 ~ .x{}.s1 .a,.s4 .b{opacity:1;transform:none}
+.vs .tg{position:absolute;left:14%;opacity:0;padding:2px 16px;border-radius:99px;font:800 1.2rem ui-monospace,monospace;color:#0b1020;transition:left .9s cubic-bezier(.6,0,.3,1),top .9s,opacity .5s}
+.vs .x{top:78px;background:var(--c2)}.vs .y{top:34px;background:var(--c3)}
+.s2 .x,.s3 .y{opacity:1}.s5 .x{left:62%}
+.vs .vo{position:absolute;bottom:10px;left:14px;opacity:0;transition:.6s;padding:6px 14px;border-radius:10px;background:#06130e;color:#86efac;font:1rem ui-monospace,monospace}.s6 .vo{opacity:1}
+.lrow{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding-top:34px}
+.lc{aspect-ratio:1;max-width:60px;margin:auto;width:100%;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#0b1020;background:hsl(var(--h) 85% 62%);opacity:0;transform:scale(.3);transition:all .5s}
+.lc.vis{opacity:1;transform:none}.lc.done{opacity:.4}.lc.now{opacity:1;transform:scale(1.22);box-shadow:0 0 0 4px #fff,0 0 26px hsl(var(--h) 90% 60%)}
+.lc.st{background:transparent;border:2px dashed var(--mut);color:var(--mut)}.lc.st.vis.now{color:#fff}
+.ptr{position:absolute;top:0;transform:translateX(-50%);color:var(--c3);font-size:1.4rem;opacity:0;transition:left .5s cubic-bezier(.5,0,.3,1),opacity .3s}.ptr.on{opacity:1;animation:bob .6s ease-in-out infinite alternate}
+@keyframes bob{to{margin-top:6px}}
+.vcode{margin-top:14px}.vout{margin-top:10px;background:#06130e;color:#86efac;min-height:84px;padding:8px 14px}
+.yt{margin-top:12px}.yt input{font:inherit;width:min(100%,360px);padding:7px 10px;border-radius:10px;border:1px solid #ffffff30;background:var(--p2);color:var(--ink)}
+.ytbox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:10px}
+#v_mem{display:flex;flex-wrap:wrap;gap:12px;min-height:150px;align-items:flex-start;border:2px dashed #ffffff30;border-radius:14px;padding:12px}
+.box{width:118px;border:3px solid;border-radius:14px;text-align:center;padding:8px 6px;background:var(--p2);transition:opacity .6s,transform .6s}.box b{font-size:1.5rem;display:block;overflow-wrap:anywhere}.box small{color:var(--mut);font-size:.75rem}
+.t-int{border-color:var(--c1)}.t-float{border-color:var(--c4)}.t-str{border-color:var(--c2)}
+.box.orph{opacity:.28;transform:scale(.92);border-style:dashed}.box.fresh{animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
+.chips{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;min-height:28px;margin-bottom:4px}.chip{font:700 .95rem ui-monospace,monospace;color:#0b1020;padding:1px 10px;border-radius:12px}.chip.mv{animation:pop .55s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-24px) scale(.6)}to{opacity:1;transform:none}}@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+#l_track{display:flex;flex-wrap:wrap;gap:10px;padding:30px 6px 8px;min-height:96px}
+button.c{position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:hsl(var(--h) 85% 62%);color:#0b1020;font:800 1rem ui-monospace,monospace;transition:transform .3s,box-shadow .3s,opacity .3s}
+button.c.done{opacity:.4}button.c.now{transform:scale(1.28);box-shadow:0 0 0 4px #fff,0 0 24px hsl(var(--h) 90% 60%);opacity:1}
+button.c.now::before{content:"\25BC";position:absolute;top:-26px;left:50%;transform:translateX(-50%);color:var(--c3);animation:bobb .6s ease-in-out infinite alternate}@keyframes bobb{to{top:-19px}}
+button.c.stop{background:transparent;border:2px dashed var(--mut);color:var(--mut);cursor:default}
+.stat{display:flex;gap:16px;flex-wrap:wrap;font-family:ui-monospace,monospace;margin-bottom:8px}.stat b{color:var(--c3)}.cond{padding:0 8px;border-radius:6px;color:#0b1020}.cond.t{background:var(--c4)}.cond.f{background:var(--bad)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:12px;border:2px solid #ffffff26;background:#ffffff0a;font:inherit;transition:.2s}.opt.mono{font-size:.95rem}.opt:hover{border-color:var(--a);transform:translateX(4px)}.opt.good{border-color:var(--c4);background:#a3e63522}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.qq{font-weight:700;margin:.2em 0}.qr{min-height:1.5em;margin:2px 0 14px}.ok{color:var(--c4);font-weight:700}.no{color:var(--bad);font-weight:700}
+#toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-20px);z-index:60;padding:8px 20px;border-radius:99px;background:linear-gradient(90deg,var(--c4),var(--c3));color:#0b1020;font-weight:800;opacity:0;transition:.4s;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+.bdg{text-align:center;padding:16px;border-radius:18px;background:var(--p);border:2px dashed #ffffff26;filter:grayscale(1);opacity:.55;transition:.4s}.bdg.on{filter:none;opacity:1;border:2px solid var(--c3);animation:pulse 3s ease-in-out infinite}.bdg big{font-size:2.2rem;display:block}
+body.pm{font-size:19px}body.pm main{padding-bottom:200px}body.pm .stage{min-height:300px}body.pm .cap{font-size:1.4rem}
+#pm{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px;background:#0b1020f2;border-top:2px solid var(--c3);backdrop-filter:blur(8px)}
+#pm .in{max-width:1000px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#pmt{font:800 1.5rem ui-monospace,monospace;color:var(--c4)}#pmt.warn{color:var(--bad)}#pms{flex:1;min-width:240px}#pms b{color:var(--c3)}
+.edit:focus{outline:none;box-shadow:0 0 0 2px var(--c3)}.hb{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas><div id="sy" aria-hidden="true"></div><div id="toast" role="status"></div>
+<header class="top"><a class="brand" href="#home">&#128013; Python<b>Lab</b></a>
+<nav id="nav" aria-label="Pages"><a href="#home">Home</a><a href="#variables">Variables</a><a href="#loops">Loops</a><a href="#progress">Progress</a></nav>
+<button class="sm hb" id="mute" aria-label="Sound on or off" aria-pressed="false">&#128266;</button><button class="sm hb" id="pmb">Present</button><div class="xp"><span id="xpn">0 XP</span><i><u id="xpb"></u></i></div></header>
+<main>
+
+<section class="page on" id="p-home">
+<div class="hero"><h1 class="glow">Learn Python by playing with it</h1>
+<p class="lead">Watch it move, then break it yourself. Today: <b id="typed"></b><i class="caret"></i></p></div>
+<div class="cards2">
+<a class="tcard" href="#variables" style="--a:#f472b6;--a2:#8b5cf6"><h3>&#127991;&#65039; Variables and Constants</h3><p>Names are tags that point to values. Watch the tags move in memory.</p><span class="pill">name tags</span><span class="pill">memory</span><span class="pill">types</span></a>
+<a class="tcard" href="#loops" style="--a:#22d3ee;--a2:#a3e635"><h3>&#128257; Loops in Python</h3><p>Repeat code without retyping it. Step through for and while loops.</p><span class="pill">for</span><span class="pill">while</span><span class="pill">range()</span></a>
+</div>
+<div class="card"><h3>Every topic has four rooms</h3><div class="flow"><span>Learn: animated ideas</span><span>Watch: a short video</span><span>Try: run real examples</span><span>Test: earn XP</span></div></div>
+</section>
+
+<section class="page" id="p-variables">
+<h2 class="ptitle">Variables and Constants</h2><p class="sub">A variable is not a box that holds a value. It is a name tag that points to a value in memory.</p>
+<div class="tabs"><button class="tab on" data-t="learn">Learn</button><button class="tab" data-t="watch">Watch</button><button class="tab" data-t="try">Try</button><button class="tab" data-t="test">Test</button></div>
+
+<div class="tp on" data-t="learn">
+<div class="g3">
+<div class="card"><div class="mini m1"><div class="mb">10</div></div><h3>1. The value</h3><p>Python creates an object in memory when it sees <code>10</code>. It has a type and an address like #1001.</p></div>
+<div class="card"><div class="mini m2"><div class="mb">10</div><div class="mt">x</div></div><h3>2. The name</h3><p><code>x = 10</code> sticks the name tag x on that object. The tag is the variable.</p></div>
+<div class="card"><div class="mini m3"><div class="mb">10</div><div class="mb">20</div><div class="mt">x</div></div><h3>3. Moving tags</h3><p><code>x = 20</code> moves the tag to a new object. The old one stays until no tag points to it.</p></div>
+</div>
+<div class="cal"><b>Constants:</b> Python has no real constants. A name in UPPERCASE, like <code>PI = 3.14</code>, is a promise by convention: do not change it. Python will not stop you.</div>
+<div class="cal edit" contenteditable="true" spellcheck="false" aria-label="Edit in your own words"><b>Say it simply:</b> A variable is like a sticky note with a name on it. The note is stuck on a value. If you move the note to a different value, the first value does not change. Only the note moves.</div>
+<p class="sub" style="font-size:.8rem">Tip: click the box above and rewrite it in your own words before you present.</p>
+<h3>Common mistakes (tap to open)</h3>
+<details><summary>Thinking y = x copies the value</summary>It makes y point to the same object. Change x later and y does not follow.</details>
+<details><summary>Using a name before creating it</summary>Python cannot find a tag that was never stuck on anything. You get a NameError.</details>
+<details><summary>Adding text and numbers</summary><code>"5" + 3</code> is a TypeError. Convert first with <code>int("5")</code>.</details>
+<p><button class="btn" data-tab="watch">Next: watch the video</button></p>
+</div>
+
+<div class="tp" data-t="watch">
+<div class="card"><div class="player" id="vp"><div class="stage vs"><div class="bx a">10</div><div class="bx b">20</div><div class="tg x">x</div><div class="tg y">y</div><div class="vo">&gt; 20 10</div></div></div>
+<details class="yt"><summary>Add your own video (optional)</summary><label>Paste a YouTube link: <input type="text" placeholder="https://youtu.be/..." aria-label="YouTube link"></label> <button class="sm ytb">Add video</button><div class="ytbox"></div></details></div>
+<p><button class="btn" data-tab="try">Next: try it yourself</button></p>
+</div>
+
+<div class="tp" data-t="try"><div class="card">
+<div class="ctl"><label>Example <select id="v_pre"></select></label><button class="btn" id="v_load">Run my code</button></div>
+<textarea id="v_src" rows="5" spellcheck="false" aria-label="Your Python code"></textarea>
+<p class="sub" style="font-size:.85rem">Write up to 10 lines: <code>x = 5</code>, <code>y = x</code>, <code>name = "Asha"</code>, <code>z = x * 2 + 1</code>, <code>print(x, y)</code>.</p>
+<div class="ctl"><label>Predict the last printed output first: <input type="text" id="v_guess" placeholder="e.g. 20 10" style="font:inherit;padding:6px 10px;border-radius:8px;border:1px solid #ffffff30;background:var(--p2);color:var(--ink);width:150px"></label></div>
+<div class="g2"><div><pre id="v_code"></pre></div><div><div id="v_mem" aria-live="polite"></div><p class="mono" id="v_names" style="font-size:.85rem;margin:6px 0"></p></div></div>
+<div class="ctl"><button class="btn" id="v_next">Next</button><button class="sm" id="v_play">Play</button><button class="sm" id="v_reset">Reset</button><label>Speed <input id="v_spd" type="range" min="1" max="10" value="5"></label><span id="v_count" class="sub"></span></div>
+<div class="con mono" id="v_con"></div><p class="say" id="v_msg"></p><p id="v_verdict"></p></div>
+<p><button class="btn" data-tab="test">Next: take the test</button></p></div>
+
+<div class="tp" data-t="test"><div class="card" id="vq"></div><p><button class="btn" data-go="loops">Go to Loops</button> <button class="sm" data-go="progress">See my progress</button></p></div>
+</section>
+
+<section class="page" id="p-loops">
+<h2 class="ptitle">Loops in Python</h2><p class="sub">A loop repeats the same block of code, so you write it once and Python runs it many times.</p>
+<div class="tabs"><button class="tab on" data-t="learn">Learn</button><button class="tab" data-t="watch">Watch</button><button class="tab" data-t="try">Try</button><button class="tab" data-t="test">Test</button></div>
+
+<div class="tp on" data-t="learn">
+<div class="g2"><div class="card"><div class="walk"><b style="--i:1">1</b><b style="--i:2">2</b><b style="--i:3">3</b><b style="--i:4">4</b><b style="--i:5">5</b></div>
+<ol><li><code>range(start, stop, step)</code> makes the numbers.</li><li>Python gives <code>i</code> the next number.</li><li>It runs the indented block once. That is an iteration.</li><li>When the numbers run out, the loop ends.</li></ol></div>
+<div class="card"><h3>for or while?</h3><p><b>for</b> walks through a range for you. <b>while</b> repeats as long as a condition stays True, so you must change <code>i</code> yourself.</p><div class="cal">The stop value is <b>not</b> included. <code>range(1, 5)</code> gives 1, 2, 3, 4.</div></div></div>
+<div class="cal edit" contenteditable="true" spellcheck="false" aria-label="Edit in your own words"><b>Say it simply:</b> A loop is like telling a friend: do this for every number from 1 to 5. The computer repeats the same steps, moves to the next number each time, and stops before the stop number.</div>
+<p class="sub" style="font-size:.8rem">Tip: click the box above and rewrite it in your own words before you present.</p>
+<h3>Common mistakes (tap to open)</h3>
+<details><summary>Expecting the stop value</summary>To include 5, write <code>range(1, 6)</code>.</details>
+<details><summary>Counting down with the default step</summary><code>range(5, 0)</code> is empty. Use <code>range(5, 0, -1)</code>.</details>
+<details><summary>Forgetting i += 1 in a while loop</summary>The condition never becomes False and the loop runs forever.</details>
+<p><button class="btn" data-tab="watch">Next: watch the video</button></p></div>
+
+<div class="tp" data-t="watch">
+<div class="card"><div class="player" id="lp"><div class="stage" id="lv"></div></div>
+<details class="yt"><summary>Add your own video (optional)</summary><label>Paste a YouTube link: <input type="text" placeholder="https://youtu.be/..." aria-label="YouTube link"></label> <button class="sm ytb">Add video</button><div class="ytbox"></div></details></div>
+<p><button class="btn" data-tab="try">Next: try it yourself</button></p></div>
+
+<div class="tp" data-t="try"><div class="card">
+<div class="ctl"><span class="sub">Quick examples:</span><button class="sm lchip" data-a="1" data-b="6" data-s="1" data-body="print">Count up</button><button class="sm lchip" data-a="5" data-b="0" data-s="-1" data-body="print">Countdown</button><button class="sm lchip" data-a="0" data-b="11" data-s="2" data-body="print">Even numbers</button><button class="sm lchip" data-a="1" data-b="6" data-s="1" data-body="sum">Add 1 to 5</button><button class="sm lchip" data-a="1" data-b="6" data-s="1" data-body="square">Squares</button></div>
+<div class="ctl"><label>Loop <select id="l_mode"><option value="for">for</option><option value="while">while</option></select></label><label>Body <select id="l_body"><option value="print">print(i)</option><option value="sum">total += i</option><option value="square">print(i * i)</option></select></label><label>start <input id="l_a" type="number" value="1"></label><label>stop <input id="l_b" type="number" value="6"></label><label>step <input id="l_s" type="number" value="1"></label></div>
+<p class="mono" id="l_rng" style="font-size:.9rem;margin:0"></p><p id="l_err" class="no" style="margin:0"></p>
+<div id="l_track" aria-label="Range values. Click a circle to jump to it."></div>
+<p class="sub" style="font-size:.8rem;margin:0">Click a circle to jump to it. The dashed circle is the stop value and is never used.</p>
+<div class="g2" style="margin-top:10px"><div><pre id="l_code"></pre></div><div><div class="stat"><span>iteration <b id="l_it">0</b></span><span>i = <b id="l_iv">-</b></span><span id="l_totw" hidden>total = <b id="l_tv">-</b></span><span id="l_cw" hidden>condition <b class="cond" id="l_cv"></b></span></div><div class="con mono" id="l_con" style="min-height:96px"></div></div></div>
+<div class="ctl"><button class="btn" id="l_next">Next</button><button class="sm" id="l_play">Play</button><button class="sm" id="l_reset">Reset</button><label>Speed <input id="l_spd" type="range" min="1" max="10" value="5"></label><label><input type="checkbox" id="l_pred"> Predict mode</label></div>
+<div id="l_ask" class="cal" hidden><label id="l_askq" for="l_aval"></label> <input id="l_aval" type="text" inputmode="numeric" style="width:70px;font:inherit;padding:5px;border-radius:8px;border:1px solid #ffffff30;background:var(--p2);color:var(--ink)"> <button class="btn" id="l_asub" style="padding:6px 14px">Check</button> <button class="sm" id="l_askip">Skip</button> <span id="l_afb"></span></div>
+<p class="say" id="l_msg"></p></div>
+<p><button class="btn" data-tab="test">Next: take the test</button></p></div>
+
+<div class="tp" data-t="test"><div class="card" id="lq"></div><p><button class="btn" data-go="progress">See my progress</button></p></div>
+</section>
+
+<section class="page" id="p-progress"><h2 class="ptitle">My progress</h2><p class="sub" id="lvl"></p><div class="g3" id="bdg"></div><p style="margin-top:16px"><button class="btn" id="share">Copy my score</button></p></section>
+</main>
+<div id="pm" hidden><div class="in"><span id="pmt" class="mono">0:00</span><div id="pms"></div><button class="sm" id="pmp">Back</button><button class="btn" id="pmn">Next step</button><button class="sm" id="pmsw">Other topic</button><button class="sm" id="pmr">Restart</button></div></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+/*SIM*/
+var PRE={"Copy or share?":'x = 10\ny = x\nx = 20\nprint(x, y)',"Swap two values":'a = 5\nb = 9\ntemp = a\na = b\nb = temp\nprint(a, b)',"Types of values":'age = 17\nprice = 9.5\nname = "Asha"\nprint(name, age)',"A constant":'PI = 3.14\nr = 2\narea = PI * r * r\nprint(area)',"Error: NameError":'x = 5\nprint(y)',"Error: str + int":'a = "5"\nb = 3\nc = a + b'};
+var PAL=["#f472b6","#fbbf24","#22d3ee","#a3e635","#c4b5fd","#fb923c"];
+var vs=[],vl=[],vo=[],vi=0,vt=null,ctr=1000,vlast="";
+function mk(v,t){return {id:++ctr,v:v,t:t}}
+function show(o){if(o.t==="str")return '"'+o.v+'"';if(o.t==="float"&&Number.isInteger(o.v))return o.v.toFixed(1);return String(o.v)}
+function fmt(o){return o.t==="str"?o.v:show(o)}
+function isConst(n){return n===n.toUpperCase()&&/[A-Z]/.test(n)}
+function col(n){var k=vo.indexOf(n);return PAL[(k<0?0:k)%PAL.length]}
+function tok(s){var re=/\s*("[^"]*"|'[^']*'|\d+\.\d+|\d+|[A-Za-z_]\w*|[-+*,])/y,o=[],m;re.lastIndex=0;
+ while(re.lastIndex<s.length){if(/^\s*$/.test(s.slice(re.lastIndex)))break;m=re.exec(s);if(!m)return null;o.push(m[1])}return o}
+function term(t,env){
+ if(/^["']/.test(t))return mk(t.slice(1,-1),"str");if(/^\d+\.\d+$/.test(t))return mk(parseFloat(t),"float");if(/^\d+$/.test(t))return mk(parseInt(t,10),"int");
+ if(/^[A-Za-z_]/.test(t)){if(!(t in env))throw "NameError: name '"+t+"' is not defined";return env[t]}throw "SyntaxError: invalid syntax"}
+function op(a,o,b){
+ var sa=a.t==="str",sb=b.t==="str";
+ if(o==="+"&&sa&&sb)return mk(a.v+b.v,"str");
+ if(o==="+"&&sa)throw 'TypeError: can only concatenate str (not "'+b.t+'") to str';
+ if(o==="+"&&sb)throw "TypeError: unsupported operand type(s) for +: '"+a.t+"' and 'str'";
+ if(o==="*"&&sa!==sb){var s=sa?a:b,n=sa?b:a;if(n.t!=="int")throw "TypeError: can't multiply sequence by non-int";return mk(s.v.repeat(Math.max(0,n.v)),"str")}
+ if(sa||sb)throw "TypeError: unsupported operand type(s) for "+o+": '"+a.t+"' and '"+b.t+"'";
+ var r=o==="+"?a.v+b.v:o==="-"?a.v-b.v:a.v*b.v,f=a.t==="float"||b.t==="float";return mk(f?Math.round(r*1e10)/1e10:r,f?"float":"int")}
+function evalExpr(tk,env){
+ if(!tk.length||tk.length%2===0)throw "SyntaxError: invalid syntax";var V=[],O=[];
+ tk.forEach(function(t,k){var isOp=/^[-+*]$/.test(t);if(k%2===0){if(isOp||t===",")throw "SyntaxError: invalid syntax";V.push(term(t,env))}else{if(!isOp)throw "SyntaxError: invalid syntax";O.push(t)}});
+ var single=V.length===1,lit=single&&!/^[A-Za-z_]/.test(tk[0]);
+ for(var pass=0;pass<2;pass++){for(var k=0;k<O.length;){if(pass===1||O[k]==="*"){V.splice(k,2,op(V[k],O[k],V[k+1]));O.splice(k,1)}else k++}}
+ return {o:V[0],lit:lit,name:single&&!lit?tk[0]:null}}
+function vBuild(){
+ ctr=1000;vo=[];vlast="";vl=$("v_src").value.split("\n").filter(function(l){return l.trim()!==""}).slice(0,10).map(function(l){return l.replace(/\s+$/,"")});
+ var env={},objs=[],out="",m;
+ vs=[{line:-1,objs:[],env:{},out:"",msg:vl.length?"Press Next to run the first line. After every step, this box explains what happened.":"Write at least one line of code, then press Run my code."}];
+ for(var i=0;i<vl.length;i++){var s=vl[i].trim(),msg="";
+  try{
+   if((m=s.match(/^([A-Za-z_]\w*)\s*=(?!=)\s*(.+)$/))){
+    var nm=m[1],tk=tok(m[2]);if(!tk)throw "SyntaxError: invalid syntax";
+    var r=evalExpr(tk,env),o=r.o,prev=env[nm];if(objs.indexOf(o)<0)objs.push(o);env[nm]=o;if(vo.indexOf(nm)<0)vo.push(nm);
+    if(r.name)msg=nm+" = "+r.name+": no copy is made. The name "+nm+" now points to the same "+o.t+" object (#"+o.id+") as "+r.name+".";
+    else if(r.lit)msg="Python creates a new "+o.t+" object "+show(o)+" (#"+o.id+") and sticks the name "+nm+" on it.";
+    else msg="Python works out "+m[2].trim()+" and gets "+show(o)+". It stores that as a new "+o.t+" object (#"+o.id+"), then points "+nm+" at it.";
+    if(prev&&prev!==o){msg+=" The tag "+nm+" moved away from #"+prev.id+".";if(!Object.keys(env).some(function(n){return env[n]===prev}))msg+=" Nothing points to #"+prev.id+" now, so Python can free it."}
+    if(isConst(nm))msg+=prev&&prev!==o?" Warning: "+nm+" is UPPERCASE, a constant by convention. Python allows the change, but you should not.":" "+nm+" is UPPERCASE, so it is a constant by convention.";
+    vs.push({line:i,objs:objs.slice(),env:Object.assign({},env),out:out,msg:msg});
+   }else if((m=s.match(/^print\((.*)\)$/))){
+    var t2=tok(m[1]);if(!t2)throw "SyntaxError: invalid syntax";var gr=[[]];t2.forEach(function(t){if(t===",")gr.push([]);else gr[gr.length-1].push(t)});
+    var vals=m[1].trim()===""?[]:gr.map(function(g){return evalExpr(g,env).o}),line=vals.map(fmt).join(" ");vlast=line;out+=line+"\n";
+    vs.push({line:i,objs:objs.slice(),env:Object.assign({},env),out:out,msg:"print shows "+(line===""?"an empty line":line)+" on the screen. print only displays values. It does not change any name."});
+   }else throw "SyntaxError: invalid syntax";
+  }catch(e){var em=typeof e==="string"?e:"SyntaxError: invalid syntax";
+   vs.push({line:i,objs:objs.slice(),env:Object.assign({},env),out:out,error:em,msg:"Python stops here with an error: "+em+(/NameError/.test(em)?" Create a name before you use it.":/TypeError/.test(em)?" Python will not mix text and numbers this way. Convert one first.":"")});break}}
+ vi=0;vDraw()}
+function vDraw(){
+ var s=vs[vi],p=vi>0?vs[vi-1]:null;
+ $("v_code").innerHTML=vl.map(function(t,i){var c=i===s.line?(s.error?" on bad":" on"):"";return '<span class="ln'+c+'"><i>'+(i+1)+'</i>'+esc(t)+'</span>'}).join("");
+ var h="";s.objs.forEach(function(o){var names=Object.keys(s.env).filter(function(n){return s.env[n]===o}),nw=p&&p.objs.indexOf(o)<0;
+  h+='<div class="box t-'+o.t+(names.length?'':' orph')+(nw?' fresh':'')+'"><div class="chips">'+names.map(function(n){var was=p&&p.env[n]===o;return '<span class="chip'+(was?'':' mv')+'" style="background:'+col(n)+'">'+esc(n)+(isConst(n)?' &#128274;':'')+'</span>'}).join("")+'</div><b>'+esc(show(o))+'</b><small>'+o.t+' &middot; #'+o.id+'</small></div>'});
+ $("v_mem").innerHTML=h;var nk=Object.keys(s.env);
+ $("v_names").textContent=nk.length?"Names: "+nk.map(function(n){return n+" \u2192 #"+s.env[n].id}).join(",  "):"Names: none yet";
+ $("v_con").innerHTML=esc(s.out)+(s.error?'<span class="er">'+esc(s.error)+'</span>':"");$("v_msg").textContent=s.msg;$("v_count").textContent="Step "+vi+" of "+(vs.length-1);
+ var g=$("v_guess").value.trim(),vd=$("v_verdict");
+ if(vi===vs.length-1&&vi>0&&g&&vlast!==""&&!s.error){var ok=g.replace(/\s+/g," ")===vlast;vd.className=ok?"ok":"no";vd.textContent=ok?"Your prediction was correct: "+vlast:'You predicted "'+g+'" but the output was "'+vlast+'". Look at the memory boxes to see why.'}else vd.textContent=""}
+function vStop(){if(vt){clearInterval(vt);vt=null}$("v_play").textContent="Play"}
+function vNext(){if(vi<vs.length-1){vi++;vDraw()}else vStop()}
+function vPlay(){if(vt){vStop();return}if(vi>=vs.length-1){vi=0;vDraw()}$("v_play").textContent="Pause";vt=setInterval(function(){if(vi>=vs.length-1)vStop();else vNext()},2100-$("v_spd").value*190)}
+$("v_next").onclick=function(){vStop();vNext()};$("v_play").onclick=vPlay;$("v_reset").onclick=function(){vStop();vi=0;vDraw()};$("v_spd").oninput=function(){if(vt){vStop();vPlay()}};
+$("v_load").onclick=function(){vStop();vBuild()};
+Object.keys(PRE).forEach(function(k){var o=document.createElement("option");o.textContent=k;$("v_pre").appendChild(o)});
+$("v_pre").onchange=function(){$("v_src").value=PRE[$("v_pre").value];vStop();vBuild()};
+$("v_src").value=PRE["Copy or share?"];vBuild();
+
+var ls=[],lv=[],ll=[],lj=[],LB=6,li=0,lt=null;
+function lBuild(){
+ var A=parseInt($("l_a").value,10),B=parseInt($("l_b").value,10),S=parseInt($("l_s").value,10),mode=$("l_mode").value,body=$("l_body").value,err="";LB=B;
+ if(isNaN(A)||isNaN(B)||isNaN(S))err="Enter whole numbers for start, stop and step.";else if(S===0)err="ValueError: range() arg 3 must not be zero.";
+ if(err){$("l_err").textContent=err;return false}
+ lv=[];for(var v=A;(S>0?v<B:v>B)&&lv.length<20;v+=S)lv.push(v);
+ $("l_err").textContent=lv.length>=20?"Showing the first 20 values only.":"";
+ $("l_rng").textContent="range("+A+", "+B+", "+S+") \u2192 ["+lv.join(", ")+"]  ("+lv.length+" value"+(lv.length===1?"":"s")+")";
+ var sum=body==="sum",pre=sum?1:0,bt=body==="print"?"print(i)":sum?"total += i":"print(i * i)",L;ll=[];if(sum)ll.push("total = 0");
+ if(mode==="for"){ll.push("for i in range("+A+", "+B+", "+S+"):");ll.push("    "+bt);L={loop:pre,body:pre+1,end:pre+2}}
+ else{ll.push("i = "+A);ll.push("while i "+(S>0?"<":">")+" "+B+":");ll.push("    "+bt);ll.push(S>0?"    i += "+S:"    i -= "+(-S));L={init:pre,cond:pre+1,body:pre+2,inc:pre+3,end:pre+4}}
+ ll.push(sum?"print(total)":'print("Done")');
+ var out="",total=null;lj=[];ls=[];
+ function P(line,c,i,cond,msg,ask){ls.push({line:line,cur:c,i:i,total:total,cond:cond,out:out,msg:msg,ask:ask,n:c<0?0:Math.min(c+1,lv.length)})}
+ P(-1,-1,null,null,lv.length?"Press Next. After every step, this box explains what Python just did.":"This range is empty, so the loop body never runs. Press Next to see that.");
+ if(sum){total=0;P(pre-1,-1,null,null,"total starts at 0. This variable collects a running sum.")}
+ if(mode==="while")P(L.init,-1,A,null,"Before the loop, i is set to "+A+". In a while loop you set the counter yourself.");
+ lv.forEach(function(v,k){var t0=total;lj[k]=ls.length;
+  if(mode==="for")P(L.loop,k,v,null,"Iteration "+(k+1)+": i takes the next number from range, which is "+v+".",v);
+  else P(L.cond,k,v,true,"Check the condition: "+v+(S>0?" < ":" > ")+B+" is True, so the body runs.");
+  if(sum){total+=v;P(L.body,k,v,mode==="while"?true:null,"total += i means total = "+t0+" + "+v+", so total becomes "+total+".")}
+  else{var o=body==="print"?v:v*v;out+=o+"\n";P(L.body,k,v,mode==="while"?true:null,body==="print"?"print(i) writes "+v+" to the output.":"i * i is "+v+" * "+v+" = "+o+", and print writes it.")}
+  if(mode==="while")P(L.inc,k,v+S,true,"i changes by "+S+", so i becomes "+(v+S)+". Python goes back to check the condition.",v+S)});
+ var n=lv.length,ei=n?lv[n-1]+S:A;
+ if(mode==="for")P(L.loop,n,n?lv[n-1]:null,null,"No numbers are left in the range, so the loop ends. "+B+" is the stop value and is never used.");
+ else P(L.cond,n,ei,false,"Check the condition: "+ei+(S>0?" < ":" > ")+B+" is False, so the loop ends.");
+ out+=sum?total+"\n":"Done\n";
+ P(L.end,n,mode==="for"?(n?lv[n-1]:null):ei,null,(sum?"The loop is over, so print shows the final total.":"Python continues with the line after the loop.")+" The body ran "+n+" time"+(n===1?"":"s")+".");
+ li=0;return true}
+function lDraw(){
+ if(!ls.length)return;var s=ls[li];
+ $("l_code").innerHTML=ll.map(function(t,i){return '<span class="ln'+(i===s.line?' on':'')+'"><i>'+(i+1)+'</i>'+esc(t)+'</span>'}).join("");
+ var h="";lv.forEach(function(v,k){h+='<button class="c'+(k===s.cur?' now':(k<s.cur?' done':''))+'" style="--h:'+(k*45)+'" data-k="'+k+'" aria-label="Value '+v+'">'+v+'</button>'});
+ h+='<button class="c stop'+(s.cur===lv.length?' now':'')+'" tabindex="-1" title="stop value, not included">'+LB+'</button>';$("l_track").innerHTML=h;
+ $("l_it").textContent=s.n;$("l_iv").textContent=s.i===null?"-":s.i;
+ $("l_totw").hidden=$("l_body").value!=="sum";$("l_tv").textContent=s.total===null?"-":s.total;
+ $("l_cw").hidden=$("l_mode").value!=="while"||s.cond===null;
+ if(s.cond!==null){$("l_cv").textContent=s.cond?"True":"False";$("l_cv").className="cond "+(s.cond?"t":"f")}
+ $("l_con").textContent=s.out;$("l_msg").textContent=s.msg}
+function lStop(){if(lt){clearInterval(lt);lt=null}$("l_play").textContent="Play"}
+function lNext(){if(li>=ls.length-1){lStop();return}var n=ls[li+1];if($("l_pred").checked&&n.ask!==undefined&&!lOk){lAsk(n);return}lOk=false;lHide();li++;lDraw()}
+function lPlay(){if(lt){lStop();return}if(!ls.length)return;$("l_pred").checked=false;lHide();if(li>=ls.length-1){li=0;lDraw()}$("l_play").textContent="Pause";lt=setInterval(function(){if(li>=ls.length-1)lStop();else lNext()},1800-$("l_spd").value*160)}
+function lRe(){lStop();lHide();if(lBuild())lDraw();else{ls=[];["l_track","l_code","l_con","l_msg"].forEach(function(i){$(i).textContent=""})}}
+$("l_next").onclick=function(){lStop();lNext()};$("l_play").onclick=lPlay;$("l_reset").onclick=function(){lStop();li=0;lOk=false;lHide();lDraw()};$("l_spd").oninput=function(){if(lt){lStop();lPlay()}};
+["l_a","l_b","l_s","l_mode","l_body"].forEach(function(i){$(i).onchange=lRe});
+$("l_track").onclick=function(e){var b=e.target.closest("button.c");if(!b||b.getAttribute("data-k")===null)return;lStop();lOk=false;lHide();li=lj[+b.getAttribute("data-k")];lDraw()};
+document.querySelectorAll(".lchip").forEach(function(b){b.onclick=function(){$("l_a").value=b.dataset.a;$("l_b").value=b.dataset.b;$("l_s").value=b.dataset.s;$("l_body").value=b.dataset.body;lRe()}});
+var lOk=false,lAskS=null;
+function lHide(){$("l_ask").hidden=true;$("l_afb").textContent="";$("l_aval").value=""}
+function lAsk(n){lAskS=n;$("l_ask").hidden=false;$("l_askq").textContent="Predict: what will i be next?";$("l_afb").textContent="";$("l_aval").value="";$("l_aval").focus()}
+$("l_asub").onclick=function(){if($("l_aval").value.trim()===String(lAskS.ask)){$("l_afb").className="ok";$("l_afb").textContent="Correct!";var q=$("l_ask").getBoundingClientRect();burst(q.left+60,q.top);sfx(true);lOk=true;lNext()}else{$("l_afb").className="no";$("l_afb").textContent="Not quite. Check the start and the step.";sfx(false)}};
+$("l_aval").onkeydown=function(e){if(e.key==="Enter")$("l_asub").onclick()};
+$("l_askip").onclick=function(){lOk=true;lNext()};
+lRe();
+/*ENDSIM*/
+
+var xp=0,done={},fx=$("fx"),g=fx.getContext("2d"),parts=[],players=[];
+function sz(){fx.width=innerWidth;fx.height=innerHeight}sz();addEventListener("resize",sz);
+function burst(x,y){if(reduce)return;for(var i=0;i<46;i++)parts.push({x:x,y:y,vx:(Math.random()-.5)*10,vy:-Math.random()*9-2,r:3+Math.random()*4,c:"hsl("+Math.floor(Math.random()*360)+",90%,62%)",l:70});if(parts.length===46)loop()}
+function loop(){g.clearRect(0,0,fx.width,fx.height);parts=parts.filter(function(p){return p.l>0});parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;g.globalAlpha=Math.min(1,p.l/30);g.fillStyle=p.c;g.fillRect(p.x,p.y,p.r,p.r*1.6)});g.globalAlpha=1;if(parts.length)requestAnimationFrame(loop)}
+var tt;function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("on")},1600)}
+function award(k,n){if(done[k])return;done[k]=1;xp+=n;$("xpn").textContent=xp+" XP";$("xpb").style.width=Math.min(100,xp/70*100)+"%";toast("+"+n+" XP")}
+function cnt(p){return Object.keys(done).filter(function(k){return k.indexOf(p)===0}).length}
+function renderProg(){
+ var lv=xp>=70?"Python Star":xp>=40?"Coder":xp>=10?"Explorer":"Beginner";$("lvl").textContent="Level: "+lv+" ("+xp+" of 70 XP). Watch both videos and pass every test question to collect all badges.";
+ var B=[["&#127793;","First Steps","Earn 10 XP",xp>=10],["&#127991;&#65039;","Variable Voyager","Pass the Variables test",cnt("qv")===3],["&#128257;","Loop Master","Pass the Loops test",cnt("ql")===3],["&#127916;","Director","Watch both videos",cnt("vid")===2],["&#11088;","Python Star","Earn all 70 XP",xp>=70]];
+ $("bdg").innerHTML=B.map(function(b){return '<div class="bdg'+(b[3]?' on':'')+'"><big>'+b[0]+'</big><b>'+b[1]+'</b><p style="margin:.2em 0;font-size:.85rem">'+b[2]+'</p></div>'}).join("")}
+function quiz(el,id,list){list.forEach(function(k,n){var d=document.createElement("div"),h=document.createElement("p"),r=document.createElement("p"),w=document.createElement("div");
+ h.className="qq";h.textContent=(n+1)+". "+k.q;r.className="qr";
+ k.o.forEach(function(x,j){var b=document.createElement("button");b.className="opt"+(k.c?" mono":"");b.textContent=x;
+  b.onclick=function(){if(j===k.a){b.classList.add("good");r.className="qr ok";r.textContent="Correct! "+k.e;sfx(true);award(id+n,10);var q=b.getBoundingClientRect();burst(q.left+q.width/2,q.top)}else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");sfx(false);r.className="qr no";r.textContent="Not quite. Try again."}};w.appendChild(b)});
+ d.appendChild(h);d.appendChild(w);d.appendChild(r);el.appendChild(d)})}
+quiz($("vq"),"qv",[{q:"After x = 10, y = x, x = 20, what is y?",o:["10","20","Error"],a:0,e:"y still points to the object holding 10."},{q:"Which line is a constant by convention?",o:["PI = 3.14","pi = 3.14","Pi = 3.14"],a:0,c:1,e:"UPPERCASE names signal a constant. Python does not enforce it."},{q:"Find the line that crashes.",o:['a = "5"',"b = 3","c = a + b","print(c)"],a:2,c:1,e:"Text plus a number is a TypeError."}]);
+quiz($("lq"),"ql",[{q:"How many times does for i in range(2, 8) run?",o:["5","6","7"],a:1,e:"2, 3, 4, 5, 6, 7 is 6 values. 8 is not included."},{q:"You want to print 1 to 5. Find the bug.",o:["for i in range(1, 5):","    print(i)",'print("Done")'],a:0,c:1,e:"range(1, 5) stops at 4. Use range(1, 6)."},{q:"What does range(5, 0, -1) produce?",o:["5, 4, 3, 2, 1","5, 4, 3, 2, 1, 0","Nothing"],a:0,e:"It counts down and stops before 0."}]);
+
+function say(x,sp){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(x);u.rate=sp>1?1.4:1;speechSynthesis.speak(u)}
+function player(root,sc,ap,fin){
+ root.insertAdjacentHTML("beforeend",'<p class="cap"></p><div class="pc"><button class="btn pp" aria-label="Play or pause">&#9654;</button><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="tm"></span><select class="sp" aria-label="Speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select><label class="nar"><input type="checkbox"> Voice</label></div>');
+ var st=root.querySelector(".stage"),pp=root.querySelector(".pp"),sk=root.querySelector(".seek"),tm=root.querySelector(".tm"),cap=root.querySelector(".cap"),sp=root.querySelector(".sp"),nar=root.querySelector(".nar input"),
+ total=sc.reduce(function(a,s){return a+s.d},0),t=0,cur=-1,on=false,last=0,ok=false;
+ if(!window.speechSynthesis)root.querySelector(".nar").hidden=true;
+ function f(x){x=Math.floor(x);return Math.floor(x/60)+":"+("0"+x%60).slice(-2)}
+ function at(x){var a=0;for(var i=0;i<sc.length;i++){a+=sc[i].d;if(x<a)return i}return sc.length-1}
+ function set(x){t=Math.max(0,Math.min(total,x));var s=at(t);if(s!==cur){cur=s;ap(s,st);cap.textContent=sc[s].c;cap.classList.remove("in");void cap.offsetWidth;cap.classList.add("in");if(nar.checked&&on)say(sc[s].c,+sp.value)}sk.value=Math.round(t/total*1000);tm.textContent=f(t)+" / "+f(total)}
+ function frame(n){if(!on)return;t+=(n-last)/1000*+sp.value;last=n;if(t>=total){set(total);on=false;pp.innerHTML="&#8635;";if(!ok){ok=true;fin()}return}set(t);requestAnimationFrame(frame)}
+ function play(){if(t>=total)set(0);on=true;last=performance.now();pp.innerHTML="&#10074;&#10074;";if(nar.checked)say(sc[cur].c,+sp.value);requestAnimationFrame(frame)}
+ function pause(){on=false;pp.innerHTML="&#9654;";if(window.speechSynthesis)speechSynthesis.cancel()}
+ pp.onclick=function(){on?pause():play()};sk.oninput=function(){set(sk.value/1000*total)};set(0);players.push(pause)}
+var vsc=["Python memory starts empty.","x = 10: Python creates an object holding 10 in memory.","Then it sticks the name tag x on it.","y = x: no copy! The tag y goes on the same object.","x = 20: a brand new object holding 20 is created.","The tag x moves to the new object. y stays on 10.","print(x, y) shows 20 10. Tags move, objects stay."].map(function(c){return {d:4,c:c}});
+player($("vp"),vsc,function(s,st){st.className="stage vs "+Array.apply(null,Array(s)).map(function(_,i){return "s"+(i+1)}).join(" ")},function(){award("vid1",5)});
+$("lv").innerHTML='<div class="lrow">'+[1,2,3,4,5,6].map(function(n,i){return '<span class="lc'+(n===6?' st':'')+'" style="--h:'+(i*50)+';transition-delay:'+(i*.1)+'s">'+n+'</span>'}).join("")+'<b class="ptr">&#9660;</b></div><pre class="vcode">for i in range(1, 6):\n    print(i)\nprint("Done")</pre><pre class="vout"></pre>';
+var lsc=[{d:3,c:"A for loop repeats code once for every number in a range."},{d:3.5,c:"range(1, 6) makes the numbers 1, 2, 3, 4, 5."},{d:3.5,c:"The stop value 6 is never used. Python stops before it."}];
+[1,2,3,4,5].forEach(function(n){lsc.push({d:3,c:"Iteration "+n+": i takes the value "+n+", and print writes "+n+"."})});lsc.push({d:3.5,c:"No numbers are left, so the loop ends and Python prints Done."});
+player($("lp"),lsc,function(s,st){var cs=st.querySelectorAll(".lc"),k=s-3,p=st.querySelector(".ptr"),it=s>=3&&s<=7;
+ cs.forEach(function(c,i){c.classList.toggle("vis",i<5?s>=1:s>=2);c.classList.toggle("now",(i===5&&s===2)||(it&&i===k));c.classList.toggle("done",it&&i<k||s===8&&i<5)});
+ p.classList.toggle("on",it);if(it)p.style.left=((k+.5)/6*100)+"%";
+ var o="";for(var j=1;j<=(it?k+1:s===8?5:0);j++)o+=j+"\n";if(s===8)o+="Done\n";st.querySelector(".vout").textContent=o},function(){award("vid2",5)});
+
+function tabs(){document.querySelectorAll(".page").forEach(function(pg){var bs=pg.querySelectorAll(".tab");if(!bs.length)return;
+ function go(t){bs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});pg.querySelectorAll(".tp").forEach(function(p){p.classList.toggle("on",p.dataset.t===t)});players.forEach(function(p){p()});pg.querySelector(".tabs").scrollIntoView({block:"start"})}
+ bs.forEach(function(b){b.onclick=function(){go(b.dataset.t)}});pg.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){go(b.dataset.tab)}})});
+ document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){location.hash=b.dataset.go}})}
+tabs();
+document.querySelectorAll(".ytb").forEach(function(b){b.onclick=function(){var w=b.closest(".yt"),m=w.querySelector("input").value.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+ w.querySelector(".ytbox").innerHTML=m?'<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'" title="Video" allowfullscreen></iframe>':'<p class="no">That does not look like a YouTube link.</p>'}});
+var PG=["home","variables","loops","progress"];
+function route(){var h=(location.hash||"#home").slice(1);if(PG.indexOf(h)<0)h="home";
+ document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
+ document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
+ if(h==="progress")renderProg();players.forEach(function(p){p()});window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+var ac=null,muted=false;
+function sfx(ok){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var n=ac.currentTime;(ok?[[523,0],[784,.12]]:[[196,0],[147,.14]]).forEach(function(a){var o=ac.createOscillator(),gn=ac.createGain(),t0=n+a[1];o.type=ok?"sine":"square";o.frequency.value=a[0];gn.gain.setValueAtTime(.0001,t0);gn.gain.exponentialRampToValueAtTime(.12,t0+.02);gn.gain.exponentialRampToValueAtTime(.0001,t0+.22);o.connect(gn);gn.connect(ac.destination);o.start(t0);o.stop(t0+.25)})}catch(e){}}
+$("mute").onclick=function(){muted=!muted;$("mute").innerHTML=muted?"&#128263;":"&#128266;";$("mute").setAttribute("aria-pressed",muted)};
+$("share").onclick=function(){var t="I scored "+xp+" of 70 XP on PythonLab (Variables and Loops)!";if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("Score copied")},function(){toast(t)});else toast(t)};
+var SCR={variables:[["learn","Idea","A variable is a name tag, not a box. Python stores the value in memory and the name points to it."],["watch","Watch","Play the video: x = 10 makes a box and a tag. y = x adds a second tag to the same box. x = 20 moves only x."],["try","Try it live","Run Copy or share?, press Next, then change a number and run it again."],["test","Test","Answer one question out loud. y stays 10, because only the tag x moved."]],loops:[["learn","Idea","A loop repeats code for every number in a range. The stop value is never included."],["watch","Watch","Play the video: i takes 1, 2, 3, 4, 5 and print runs each time, then the loop ends."],["try","Try it live","Pick Countdown or Add 1 to 5. Turn on Predict mode and guess each value of i."],["test","Test","Answer one question. range(1, 6) gives 1 to 5, because 6 is the stop value."]]};
+var pmOn=false,pmI=0,pmS=0,pmT=null,pmP="variables";
+function pmShow(){var s=SCR[pmP][pmI];if(location.hash!=="#"+pmP)location.hash=pmP;var b=document.querySelector("#p-"+pmP+' .tab[data-t="'+s[0]+'"]');if(b)b.click();$("pms").innerHTML="<b>Step "+(pmI+1)+" of 4: "+s[1]+"</b><br>"+esc(s[2]);$("pmp").disabled=pmI===0;$("pmn").disabled=pmI===3}
+function pmTick(){pmS++;var t=$("pmt");t.textContent=Math.floor(pmS/60)+":"+("0"+pmS%60).slice(-2);t.className=pmS>180?"mono warn":"mono"}
+function pmStart(){pmI=0;pmS=-1;pmTick();clearInterval(pmT);pmT=setInterval(pmTick,1000);pmShow()}
+$("pmb").onclick=function(){pmOn=!pmOn;document.body.classList.toggle("pm",pmOn);$("pm").hidden=!pmOn;$("pmb").textContent=pmOn?"Exit":"Present";if(pmOn){pmP=location.hash==="#loops"?"loops":"variables";pmStart()}else clearInterval(pmT)};
+$("pmn").onclick=function(){if(pmI<3){pmI++;pmShow()}};$("pmp").onclick=function(){if(pmI>0){pmI--;pmShow()}};
+$("pmsw").onclick=function(){pmP=pmP==="loops"?"variables":"loops";pmStart()};$("pmr").onclick=pmStart;
+addEventListener("keydown",function(e){if(!pmOn||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowRight")$("pmn").onclick();if(e.key==="ArrowLeft")$("pmp").onclick()});
+var sy=$("sy"),SY="{ } ( ) [ ] = + * : i x 0 1 # def for if".split(" "),CL=["#22d3ee","#f472b6","#fbbf24","#a3e635","#8b5cf6"];
+if(!reduce)for(var q=0;q<22;q++){var e=document.createElement("span");e.textContent=SY[q%SY.length];e.style.cssText="left:"+Math.random()*96+"%;color:"+CL[q%5]+";font-size:"+(1+Math.random()*1.6)+"rem;animation-duration:"+(14+Math.random()*16)+"s;animation-delay:-"+Math.random()*20+"s";sy.appendChild(e)}
+var PH=["x = 10","for i in range(5):","y = x","while i < 3:",'name = "Asha"',"print(i * i)"],pi=0,ci=0,del=false,ty=$("typed");
+function type(){var s=PH[pi];if(reduce){ty.textContent=s;return}ci+=del?-1:1;ty.textContent=s.slice(0,ci);var w=del?35:85;if(!del&&ci===s.length){del=true;w=1100}else if(del&&ci===0){del=false;pi=(pi+1)%PH.length;w=300}setTimeout(type,w)}type();
+})();
+</script>
+</body>
+</html>
